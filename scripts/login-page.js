@@ -56,10 +56,26 @@ async function updateUserData() {
 
 rbuttn.addEventListener("click", function(event) {
     event.preventDefault(); // Stops the link from opening the URL
-    alert("test")
     updateUserData();
-    
-  });
+    const username = localStorage.getItem("username");
+    const rank = localStorage.getItem("rank");
+    const score = localStorage.getItem("score");
+
+    // show data to user.
+    let avatarUrl = `images/ranks/${rank}rank.png`;
+    document.querySelectorAll(".userPfp").forEach((img) => {
+      img.src = avatarUrl;
+    });      
+    let userNameElements = document.querySelectorAll("#profile-name");
+    userNameElements.forEach((element) => {
+      element.textContent = username;
+    });
+    let scorenameElem = document.querySelectorAll("#username");
+    scorenameElem.forEach((element) => {
+      element.textContent = `@${score}`;
+    });
+    alert(username);
+});
 
 let btnOver = () => {
   loginBtn.style.backgroundColor = "rgb(12, 144, 225)";
@@ -95,4 +111,4 @@ document.addEventListener("keyup", () => {
 
 const form = document.querySelector('.form');
 
-form.addEventListener('submit', (e)=>e.preventDefault())
+form.addEventListener('submit', (e)=>e.preventDefault());

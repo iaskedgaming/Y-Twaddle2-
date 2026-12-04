@@ -20,7 +20,6 @@ async function getGameData() {
 
     const records = await response.json();
 
-    // Convert database records into an object
     const gameData = {};
 
     for (const record of records) {

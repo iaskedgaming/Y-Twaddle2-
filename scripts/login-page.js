@@ -74,7 +74,6 @@ rbuttn.addEventListener("click", function(event) {
     scorenameElem.forEach((element) => {
       element.textContent = `@${score}`;
     });
-    alert(username);
 });
 
 let btnOver = () => {
